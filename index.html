@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="converter-card">
+            <h1>💰 Money Converter</h1>
+            <p class="subtitle">Convert currencies in real-time</p>
+            
+            <div class="converter-form">
+                <div class="input-group">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" placeholder="Enter amount" value="1" min="0" step="0.01">
+                </div>
+                
+                <div class="currency-row">
+                    <div class="currency-group">
+                        <label for="fromCurrency">From</label>
+                        <select id="fromCurrency">
+                            <option value="USD">USD - US Dollar</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="GBP">GBP - British Pound</option>
+                            <option value="JPY">JPY - Japanese Yen</option>
+                            <option value="AUD">AUD - Australian Dollar</option>
+                            <option value="CAD">CAD - Canadian Dollar</option>
+                            <option value="CHF">CHF - Swiss Franc</option>
+                            <option value="CNY">CNY - Chinese Yuan</option>
+                            <option value="INR">INR - Indian Rupee</option>
+                            <option value="BRL">BRL - Brazilian Real</option>
+                            <option value="MXN">MXN - Mexican Peso</option>
+                            <option value="KRW">KRW - South Korean Won</option>
+                            <optgroup label="Monnaies Africaines">
+                                <option value="XOF">XOF - Franc CFA (Ouest)</option>
+                                <option value="XAF">XAF - Franc CFA (Centre)</option>
+                                <option value="ZAR">ZAR - Rand Sud-Africain</option>
+                                <option value="EGP">EGP - Livre Égyptienne</option>
+                                <option value="NGN">NGN - Naira Nigérian</option>
+                                <option value="MAD">MAD - Dirham Marocain</option>
+                                <option value="TND">TND - Dinar Tunisien</option>
+                                <option value="DZD">DZD - Dinar Algérien</option>
+                                <option value="KES">KES - Shilling Kenyan</option>
+                                <option value="UGX">UGX - Shilling Ougandais</option>
+                                <option value="GHS">GHS - Cedi Ghanéen</option>
+                                <option value="ETB">ETB - Birr Éthiopien</option>
+                                <option value="TZS">TZS - Shilling Tanzanien</option>
+                                <option value="RWF">RWF - Franc Rwandais</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    
+                    <button id="swapBtn" class="swap-btn" aria-label="Swap currencies">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                        </svg>
+                    </button>
+                    
+                    <div class="currency-group">
+                        <label for="toCurrency">To</label>
+                        <select id="toCurrency">
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="USD">USD - US Dollar</option>
+                            <option value="GBP">GBP - British Pound</option>
+                            <option value="JPY">JPY - Japanese Yen</option>
+                            <option value="AUD">AUD - Australian Dollar</option>
+                            <option value="CAD">CAD - Canadian Dollar</option>
+                            <option value="CHF">CHF - Swiss Franc</option>
+                            <option value="CNY">CNY - Chinese Yuan</option>
+                            <option value="INR">INR - Indian Rupee</option>
+                            <option value="BRL">BRL - Brazilian Real</option>
+                            <option value="MXN">MXN - Mexican Peso</option>
+                            <option value="KRW">KRW - South Korean Won</option>
+                            <optgroup label="Monnaies Africaines">
+                                <option value="XOF">XOF - Franc CFA (Ouest)</option>
+                                <option value="XAF">XAF - Franc CFA (Centre)</option>
+                                <option value="ZAR">ZAR - Rand Sud-Africain</option>
+                                <option value="EGP">EGP - Livre Égyptienne</option>
+                                <option value="NGN">NGN - Naira Nigérian</option>
+                                <option value="MAD">MAD - Dirham Marocain</option>
+                                <option value="TND">TND - Dinar Tunisien</option>
+                                <option value="DZD">DZD - Dinar Algérien</option>
+                                <option value="KES">KES - Shilling Kenyan</option>
+                                <option value="UGX">UGX - Shilling Ougandais</option>
+                                <option value="GHS">GHS - Cedi Ghanéen</option>
+                                <option value="ETB">ETB - Birr Éthiopien</option>
+                                <option value="TZS">TZS - Shilling Tanzanien</option>
+                                <option value="RWF">RWF - Franc Rwandais</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="result-group">
+                    <label for="result">Converted Amount</label>
+                    <div class="result-display" id="result">
+                        <span class="result-value">0.00</span>
+                        <span class="result-currency" id="resultCurrency">EUR</span>
+                    </div>
+                </div>
+                
+                <div class="rate-info" id="rateInfo">
+                    <span>Exchange rate: 1 USD = 0.85 EUR</span>
+                </div>
+                
+                <div class="scale-container" id="scaleContainer">
+                    <div class="scale-header">
+                        <span class="scale-label" id="scaleFromLabel">1 USD</span>
+                        <span class="scale-label" id="scaleToLabel">0.85 EUR</span>
+                    </div>
+                    <div class="scale-bar">
+                        <div class="scale-track">
+                            <div class="scale-marks" id="scaleMarks"></div>
+                            <div class="scale-indicator" id="scaleIndicator"></div>
+                        </div>
+                    </div>
+                    <div class="scale-values" id="scaleValues"></div>
+                </div>
+                
+                <button id="convertBtn" class="convert-btn">Convert</button>
+            </div>
+        </div>
+        
+        <div class="error-message" id="errorMessage"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
